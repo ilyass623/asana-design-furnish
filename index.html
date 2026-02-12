@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asana Design Furnish - Premium Teak Furniture Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        brown: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#1e40af',
+                            600: '#1d4ed8',
+                            700: '#2563eb',
+                            800: '#3b82f6',
+                            900: '#60a5fa',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(29, 78, 216, 0.95) 0%, rgba(37, 99, 235, 0.85) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #2563eb;
+            margin: 15px auto 0;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .nav-scroll {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(37, 99, 235, 0.8) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Navigation -->
+    <nav class="nav-scroll fixed w-full z-50 bg-white shadow-md" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold text-blue-600">
+                        <span class="text-blue-700">Asana Design Furnish</span>
+                        <span class="text-xs block text-blue-500 font-normal -mt-1">Premium Teak Furniture</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition">Home</a>
+                    <a href="#products" class="text-gray-700 hover:text-blue-600 transition">Products</a>
+                    <a href="#factory" class="text-gray-700 hover:text-blue-600 transition">Our Factory</a>
+                    <a href="#peek" class="text-gray-700 hover:text-blue-600 transition">Factory Peek</a>
+                    <a href="#teak" class="text-gray-700 hover:text-blue-600 transition">Teak Area</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition">Contact</a>
+                    <a href="#contact" class="btn-primary text-white px-6 py-2 rounded-full">
+                        Get Quote
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-gray-700" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-4 pt-2 pb-4 space-y-3 bg-white border-t">
+                <a href="#home" class="block text-gray-700 hover:text-blue-600 py-2">Home</a>
+                <a href="#products" class="block text-gray-700 hover:text-blue-600 py-2">Products</a>
+                <a href="#factory" class="block text-gray-700 hover:text-blue-600 py-2">Our Factory</a>
+                <a href="#peek" class="block text-gray-700 hover:text-blue-600 py-2">Factory Peek</a>
+                <a href="#teak" class="block text-gray-700 hover:text-blue-600 py-2">Teak Area</a>
+                <a href="#contact" class="block text-gray-700 hover:text-blue-600 py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('sunsetdinnerhtml/8a825c08-1d85-4e81-a306-54226ed3cc39.png');">
+            <div class="absolute inset-0 bg-black/30"></div>
+        </div>
+        
+        <div class="relative z-10 text-center text-white px-4 fade-in-up">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 drop-shadow-lg">Asana Design Furnish</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto drop-shadow-lg">
+                A Furniture company that draws inspiration from Jepara's rich handicraft heritage.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#products" class="bg-white text-blue-700 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition shadow-lg">
+                    Explore Collection
+                </a>
+                <a href="#contact" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-blue-700 transition shadow-lg">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-3xl drop-shadow-lg"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6">
+                        Our History
+                    </h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Asana Design was founded out of our concern for the future of Jepara's famous furniture tradition. As we saw fewer young people continuing the work of local artisans, we realized the importance of preserving this valuable heritage.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        What started as a concern became a strong commitment-to build a company that not only creates high-quality furniture, but also supports and inspires the next generation of craftsmen.
+Asana Design aims to connect the skills of the past with the ideas of the future, keeping Jepara's artistry alive through timeless and elegant designs.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-4xl font-bold text-blue-600">30+</div>
+                            <div class="text-gray-600 text-sm mt-2">Years Experience</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-blue-600">500+</div>
+                            <div class="text-gray-600 text-sm mt-2">Products</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-blue-600">50+</div>
+                            <div class="text-gray-600 text-sm mt-2">Countries</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="dinningchairhtml/dining-chair-designs-for-your-dining-room.jpg" alt="Craftsmanship" class="rounded-lg shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-blue-600 text-white p-6 rounded-lg shadow-xl">
+                        <div class="text-3xl font-bold">100%</div>
+                        <div class="text-sm">Premium Teak Wood</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Showcase Section -->
+    <section id="products" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 section-title inline-block">Our Company</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                    Discover Asana Design Furnish - Where Craftsmanship Meets Excellence
+                </p>
+            </div>
+            
+            <!-- Main Showcase Grid -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <!-- Large Image 1 -->
+                <div class="relative h-96 rounded-lg overflow-hidden shadow-xl card-hover">
+                    <img src="meridianizoehtml/zoe-wood-open-air-lounge-chair-2.jpg" alt="JHI Showroom" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent flex items-end">
+                        <div class="p-8 text-white">
+                            <h3 class="text-3xl font-bold mb-2">Our Showroom</h3>
+                            <p class="text-lg">Experience premium teak furniture excellence</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Large Image 2 -->
+                <div class="relative h-96 rounded-lg overflow-hidden shadow-xl card-hover">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=1200" alt="JHI Factory" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent flex items-end">
+                        <div class="p-8 text-white">
+                            <h3 class="text-3xl font-bold mb-2">Manufacturing Excellence</h3>
+                            <p class="text-lg">50,000m² of state-of-the-art facilities</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Three Column Images -->
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div class="relative h-72 rounded-lg overflow-hidden shadow-xl card-hover">
+                    <img src="https://images.unsplash.com/photo-1615876234886-fd9a39fda97f?w=800" alt="Craftsmanship" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent flex items-end">
+                        <div class="p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Master Craftsmen</h3>
+                            <p>30+ years of expertise</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative h-72 rounded-lg overflow-hidden shadow-xl card-hover">
+                    <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=800" alt="Premium Teak" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent flex items-end">
+                        <div class="p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Premium Teak</h3>
+                            <p>Sustainably sourced wood</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative h-72 rounded-lg overflow-hidden shadow-xl card-hover">
+                    <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800" alt="Quality Control" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/80 to-transparent flex items-end">
+                        <div class="p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-2">Quality Assurance</h3>
+                            <p>Rigorous inspection process</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Company Stats Banner -->
+            <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-12 text-white text-center">
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div>
+                        <div class="text-5xl font-bold mb-2">30+</div>
+                        <div class="text-blue-100">Years in Business</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold mb-2">50+</div>
+                        <div class="text-blue-100">Export Countries</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold mb-2">500+</div>
+                        <div class="text-blue-100">Product Designs</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold mb-2">200+</div>
+                        <div class="text-blue-100">Skilled Artisans</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom CTA -->
+            <div class="mt-12 text-center">
+                <a href="#contact" class="btn-primary inline-block text-white px-10 py-4 rounded-full font-semibold text-lg">
+                    Explore Our Collections
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Factory Section -->
+    <section id="factory" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 section-title inline-block">Our Factory</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                    State-of-the-art manufacturing facility equipped with modern machinery and skilled craftsmen
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-12">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800" alt="Factory" class="rounded-lg shadow-xl">
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">Modern Manufacturing Excellence</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Our 50,000 square meter factory is located in the heart of Indonesia's teak furniture industry. We combine traditional woodworking techniques with modern technology to create furniture of the highest quality.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-600 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <strong class="text-gray-800">Advanced Machinery:</strong>
+                                <p class="text-gray-600">Latest woodworking equipment for precision manufacturing</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-600 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <strong class="text-gray-800">Skilled Craftsmen:</strong>
+                                <p class="text-gray-600">Over 200 experienced artisans dedicated to quality</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-600 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <strong class="text-gray-800">Quality Control:</strong>
+                                <p class="text-gray-600">Rigorous inspection at every stage of production</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-blue-600 text-xl mr-3 mt-1"></i>
+                            <div>
+                                <strong class="text-gray-800">Sustainable Practices:</strong>
+                                <p class="text-gray-600">Environmentally responsible manufacturing processes</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-industry text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-2">50,000 m²</h4>
+                    <p class="text-gray-600">Factory Area</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-2">200+</h4>
+                    <p class="text-gray-600">Skilled Workers</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-lg">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-box text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-2">10,000+</h4>
+                    <p class="text-gray-600">Monthly Production</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Factory Peek Section -->
+    <section id="peek" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 section-title inline-block">Factory Peek</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                    Take a glimpse into our manufacturing process and see how we craft excellence
+                </p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600" alt="Workshop" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="text-lg font-semibold">Main Workshop</h4>
+                            <p class="text-sm">Where the magic happens</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1590508958428-30d09686f4f7?w=600" alt="Crafting" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="text-lg font-semibold">Skilled Craftsmanship</h4>
+                            <p class="text-sm">Artisans at work</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=600" alt="Wood Selection" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="text-lg font-semibold">Wood Selection</h4>
+                            <p class="text-sm">Premium teak only</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=600" alt="Sanding" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="text-lg font-semibold">Sanding Process</h4>
+                            <p class="text-sm">Smooth perfection</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1567225591450-74a88508846d?w=600" alt="Finishing" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="text-lg font-semibold">Finishing Touch</h4>
+                            <p class="text-sm">Final details matter</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600" alt="Quality Check" class="w-full h-64 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h4 class="text-lg font-semibold">Quality Inspection</h4>
+                            <p class="text-sm">Meeting standards</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teak Area Section -->
+    <section id="teak" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 section-title inline-block">Teak Area</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                    Our sustainable teak plantation and wood storage facilities
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">Sustainable Teak Sourcing</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        We take pride in our commitment to sustainability. All our teak wood comes from certified sustainable plantations, ensuring that we protect the environment while delivering the highest quality materials.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Our wood storage facilities maintain optimal conditions for seasoning and drying, ensuring that every piece of furniture is made from perfectly prepared teak wood.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="bg-blue-600 text-white w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-leaf text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Certified Plantations</h4>
+                                <p class="text-gray-600 text-sm">FSC and PEFC certified sources</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="bg-blue-600 text-white w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-warehouse text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Proper Storage</h4>
+                                <p class="text-gray-600 text-sm">Climate-controlled seasoning areas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="bg-blue-600 text-white w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-shield-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Quality Guarantee</h4>
+                                <p class="text-gray-600 text-sm">Grade A teak wood only</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600" alt="Teak Plantation" class="rounded-lg shadow-lg h-64 object-cover">
+                    <img src="https://images.unsplash.com/photo-1611048267451-e6ed903d4a38?w=600" alt="Wood Storage" class="rounded-lg shadow-lg h-64 object-cover mt-8">
+                    <img src="https://images.unsplash.com/photo-1599629954294-93f47f82a32f?w=600" alt="Teak Logs" class="rounded-lg shadow-lg h-64 object-cover">
+                    <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=600" alt="Seasoned Wood" class="rounded-lg shadow-lg h-64 object-cover mt-8">
+                </div>
+            </div>
+            
+            <!-- Why Teak -->
+            <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-8 md:p-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-8 text-center">Why Teak Wood?</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-water text-blue-600 text-3xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Weather Resistant</h4>
+                        <p class="text-gray-600 text-sm">Natural oils protect against moisture and decay</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-trophy text-blue-600 text-3xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Superior Durability</h4>
+                        <p class="text-gray-600 text-sm">Lasts for generations with minimal maintenance</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i class="fas fa-gem text-blue-600 text-3xl"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Timeless Beauty</h4>
+                        <p class="text-gray-600 text-sm">Rich golden-brown color that ages gracefully</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 section-title inline-block">What Our Clients Say</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "Outstanding quality and craftsmanship. JHI has been our trusted partner for teak furniture for over 10 years. Highly recommended!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                            JD
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">John Davidson</h4>
+                            <p class="text-gray-500 text-sm">Furniture Retailer, USA</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "The attention to detail and commitment to sustainability is impressive. Their furniture is both beautiful and eco-friendly."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                            SM
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Sarah Mitchell</h4>
+                            <p class="text-gray-500 text-sm">Interior Designer, UK</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "Excellent communication, reliable delivery, and premium quality products. JHI is our go-to manufacturer for teak furniture."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                            RC
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Robert Chen</h4>
+                            <p class="text-gray-500 text-sm">Distributor, Australia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 section-title inline-block">Get In Touch</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                    Ready to start your project? Contact us today for a quote
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-600 text-white w-12 h-12 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Address</h4>
+                                <p class="text-gray-600">Jl. Furniture Industry No. 123<br>Jepara, Central Java 59419<br>Indonesia</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-600 text-white w-12 h-12 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Phone</h4>
+                                <p class="text-gray-600">+62 291 123 4567<br>+62 812 3456 7890</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-600 text-white w-12 h-12 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Email</h4>
+                                <p class="text-gray-600">info@jhi-furniture.com<br>sales@jhi-furniture.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-600 text-white w-12 h-12 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Business Hours</h4>
+                                <p class="text-gray-600">Monday - Friday: 8:00 AM - 5:00 PM<br>Saturday: 8:00 AM - 1:00 PM<br>Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-gray-800 mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <form class="bg-gray-50 p-8 rounded-lg">
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Name *</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-600 focus:outline-none" placeholder="Your name">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Email *</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-600 focus:outline-none" placeholder="your@email.com">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Phone</label>
+                            <input type="tel" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-600 focus:outline-none" placeholder="+62 xxx xxxx xxxx">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Subject *</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-600 focus:outline-none" placeholder="How can we help?">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Message *</label>
+                            <textarea rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-600 focus:outline-none" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary w-full text-white px-8 py-4 rounded-lg font-semibold">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Asana Design Furnish</h3>
+                    <p class="text-blue-200 mb-4">
+                        Premium teak furniture manufacturer from Indonesia, serving the world with quality and excellence since 1990.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="bg-blue-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-blue-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-blue-800 w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-blue-200 hover:text-white transition">Home</a></li>
+                        <li><a href="#products" class="text-blue-200 hover:text-white transition">Products</a></li>
+                        <li><a href="#factory" class="text-blue-200 hover:text-white transition">Our Factory</a></li>
+                        <li><a href="#contact" class="text-blue-200 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Products</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#products" class="text-blue-200 hover:text-white transition">Dining Tables</a></li>
+                        <li><a href="#products" class="text-blue-200 hover:text-white transition">Chairs & Seating</a></li>
+                        <li><a href="#products" class="text-blue-200 hover:text-white transition">Living Room Sets</a></li>
+                        <li><a href="#products" class="text-blue-200 hover:text-white transition">Bedroom Furniture</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-blue-200 mb-4">Subscribe to get updates on our latest products and offers.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-2 rounded-l-lg text-gray-800 focus:outline-none">
+                        <button class="bg-blue-600 px-4 py-2 rounded-r-lg hover:bg-blue-500 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 pt-8 text-center text-blue-200">
+                <p>&copy; 2024 Asana Design Furnish. All rights reserved. | Made with <i class="fas fa-heart text-red-500"></i> in Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" class="fixed bottom-8 right-8 bg-blue-600 text-white w-12 h-12 rounded-full shadow-lg hover:bg-blue-700 transition hidden items-center justify-center z-40">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.remove('hidden');
+                scrollTopBtn.classList.add('flex');
+            } else {
+                scrollTopBtn.classList.add('hidden');
+                scrollTopBtn.classList.remove('flex');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover, .gallery-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
